@@ -1,5 +1,4 @@
-﻿
-# Jihyung Yoon (윤지형)
+﻿# Jihyung Yoon (윤지형)
 
 **Applied Machine Learning | Recommendation Systems | Ads AI**
 
