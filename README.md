@@ -1,38 +1,68 @@
-﻿# Jihyung Yoon (윤지형)
+﻿
+# Jihyung Yoon (윤지형)
 
 **Applied Machine Learning | Recommendation Systems | Ads AI**
 
-CTR Prediction · Sequential Recommendation · Ranking Evaluation · ML Serving
+CTR Prediction · Sequential Recommendation · Ranking · ML Serving
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/%EC%A7%80%ED%98%95-%EC%9C%A4-878902372/)
 
 ## About Me
 
-My research at Yonsei University focused on sequential recommendation and click-through rate (CTR) prediction.
+My research at Yonsei University focused on
+sequential recommender systems and click-through
+rate (CTR) prediction.
 
-I am interested in building and evaluating machine learning models for recommendation systems, advertising, and personalized ranking.
+My interests include applied machine learning
+for advertising, recommendation systems,
+personalized ranking, and user behavior modeling.
 
-My portfolio covers offline experimentation, baseline comparison, ranking metrics, and containerized inference API development.
+My current portfolio extends my academic research
+into reproducible ML experimentation, model
+evaluation, and trained model inference.
+
+## Research & Engineering Highlights
 
 - Two first-author research publications
-- CTR benchmark on 2 million Avazu advertising impressions
-- PyTorch-based sequential modeling
-- Chronological evaluation and data leakage prevention
-- FastAPI and Docker-based serving demonstrations
+- Master's thesis on sequential recommendation
+  and CTR prediction
+- CTR benchmark on 2 million Avazu impressions
+- SASRec- and DIN-inspired sequential modeling
+- Chronological evaluation and leakage prevention
+- Reproduction of benchmark results with the same seed
+- Trained PyTorch model serving with FastAPI
+- Verified in-process P95 latency of 4.37 ms
+- Automated testing with GitHub Actions
 
 ## Featured Projects
 
 | Project | Description | Technologies |
 |---|---|---|
-| [CTR & Sequential Recommendation](https://github.com/yoonjihyung2023/ctr-seqrec-avazu) | Chronological CTR benchmark comparing three models on 2M impressions | PyTorch, LightGBM, scikit-learn |
-| [CTR Inference API](https://github.com/yoonjihyung2023/ctr-api) | Containerized inference API demonstration with a stub model | FastAPI, Docker, GitHub Actions |
+| [CTR & Sequential Recommendation](https://github.com/yoonjihyung2023/ctr-seqrec-avazu) | Chronological CTR benchmark on 2M impressions | PyTorch, LightGBM, scikit-learn |
+| [CTR Inference API](https://github.com/yoonjihyung2023/ctr-api) | Trained model inference, automated tests, and latency benchmarking | PyTorch, FastAPI, Docker, GitHub Actions |
 | [Ranking Evaluation Toolkit](https://github.com/yoonjihyung2023/ranking-eval-toolkit) | Offline evaluation utilities for CTR and recommendation models | Python, Ranking Metrics |
 
-## Latest Benchmark
+## Research to Engineering
 
-**Avazu CTR Prediction — November 28, 2026**
+```mermaid
+flowchart TD
+    A[Sequential Recommendation Research]
+    --> B[CTR Prediction]
+    B --> C[Chronological Data Processing]
+    C --> D[Model Training]
+    D --> E[Offline Evaluation]
+    E --> F[Model Artifact Export]
+    F --> G[FastAPI Inference]
+    G --> H[Automated Testing and Benchmarking]
+```
 
-Compared three CTR prediction models using the first 2,000,000 Avazu advertising impressions and a chronological train/validation/test split.
+## CTR Prediction Benchmark
+
+**Avazu — November 28-29, 2026**
+
+Compared three models using the first
+2,000,000 Avazu advertising impressions
+and chronological train/validation/test splits.
 
 | Model | ROC AUC ↑ | LogLoss ↓ |
 |---|---:|---:|
@@ -42,34 +72,87 @@ Compared three CTR prediction models using the first 2,000,000 Avazu advertising
 
 ### Key Findings
 
-- **0.89% lower LogLoss** than Logistic Regression.
-- **2.48% lower LogLoss** than LightGBM.
-- Best observed AUC: **0.742281**.
-- Best observed LogLoss: **0.392768**.
+- 0.89% lower LogLoss than Logistic Regression
+- 2.48% lower LogLoss than LightGBM
+- Best observed ROC AUC: 0.742281
+- Best observed LogLoss: 0.392768
+- Reported metrics reproduced through retraining
+  with the same random seed
 
 ### Experimental Design
 
-- 2,000,000 advertising impressions
-- 1,435,205 training samples
-- 416,555 validation samples
-- 148,240 held-out test samples
-- Chronological data splitting
+| Setting | Value |
+|---|---|
+| Total impressions | 2,000,000 |
+| Training samples | 1,435,205 |
+| Validation samples | 416,555 |
+| Test samples | 148,240 |
+| Data split | Chronological |
+| History length | 20 |
+| Random seed | 42 |
+| Epochs | 3 |
+
 - Train-only categorical vocabulary
 - Strictly earlier-hour behavioral histories
 - Validation-based checkpoint selection
 - Evaluation including cold-start events
-- NVIDIA Tesla T4 GPU
-- Random seed: 42
+- No click labels used as input features
 
-[View Project and Experimental Results](https://github.com/yoonjihyung2023/ctr-seqrec-avazu) | [Benchmark Code and Results](https://github.com/yoonjihyung2023/ctr-seqrec-avazu/blob/main/github_ctr_update.zip)
+[View Project](https://github.com/yoonjihyung2023/ctr-seqrec-avazu)
 
-**Limitations:** This is a single-seed experiment over a short chronological window. Device IDs are behavioral proxies rather than verified user identities. The sequential model uses additional historical features. Statistical significance and multi-day generalization remain unverified.
+[Benchmark Code and Results](https://github.com/yoonjihyung2023/ctr-seqrec-avazu/blob/main/github_ctr_update.zip)
+
+## Trained Model Inference
+
+Successfully integrated the trained
+SASRec-DIN-inspired model with FastAPI.
+
+| Metric | Result |
+|---|---:|
+| Model readiness | HTTP 200 |
+| Mean latency | 3.77 ms |
+| P50 latency | 3.74 ms |
+| P95 latency | 4.37 ms |
+| P99 latency | 4.76 ms |
+| Sequential throughput estimate | 265.01 req/s |
+| Successful requests | 200/200 |
+
+### Benchmark Conditions
+
+- Kaggle environment
+- PyTorch and FastAPI
+- FastAPI TestClient
+- 20 warm-up requests
+- 200 sequential requests
+- Concurrency: 1
+
+These measurements represent warm,
+in-process API inference without
+external network overhead.
+
+Model artifacts are stored privately.
+Public deployment and concurrent production
+load testing remain pending.
+
+[View Inference API](https://github.com/yoonjihyung2023/ctr-api)
 
 ## Research Publications
 
+### Master's Thesis — Yonsei University
+
+**Sequential Recommendation and CTR Prediction**
+
+Research focused on sequential user behavior
+modeling and CTR prediction using Transformer-based
+recommendation architectures, including BERT4Rec
+and SASRec.
+
+[Read Thesis](https://www.dbpia.co.kr/journal/detail?nodeId=T17157916)
+
 ### IEEE Access — 2023
 
-**Evolution of Deep Learning-Based Sequential Recommender Systems**
+**Evolution of Deep Learning-Based Sequential
+Recommender Systems**
 
 First Author
 
@@ -77,7 +160,8 @@ First Author
 
 ### Journal of Internet Computing and Services — 2022
 
-**A Comparison Study of RNN, CNN, and GAN Models in Sequential Recommendation**
+**A Comparison Study of RNN, CNN, and GAN
+Models in Sequential Recommendation**
 
 First Author · KCI-indexed Journal
 
@@ -85,39 +169,46 @@ First Author · KCI-indexed Journal
 
 ## Technical Skills
 
-### Machine Learning & Data
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Deep Learning | PyTorch, Transformer, Attention |
+| Machine Learning | scikit-learn, LightGBM |
+| Data Processing | Pandas, NumPy |
+| Model Evaluation | ROC AUC, LogLoss, Precision@K, Recall@K, NDCG@K |
+| ML Serving | FastAPI, Docker |
+| Engineering | Git, GitHub Actions |
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![LightGBM](https://img.shields.io/badge/LightGBM-249B45?style=flat-square)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+## Research Interests
 
-### ML Serving & Engineering
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
-### Areas of Focus
-
-- Click-Through Rate Prediction
 - Sequential Recommender Systems
-- Transformer-based Modeling
-- Attention Mechanisms
+- Click-Through Rate Prediction
+- User Behavior Modeling
+- Transformer and Attention Architectures
 - Ranking and Personalization
-- Offline Model Evaluation
-- ROC AUC, LogLoss, Precision@K, Recall@K, NDCG@K
-- ML Inference APIs
+- Reliable ML Evaluation
+- Applied ML Engineering
+
+## Experimental Limitations
+
+- Single-seed benchmark over a short
+  chronological window
+- Device IDs are behavioral proxies rather
+  than verified user identities
+- Sequential models use additional
+  historical features
+- Statistical significance and multi-day
+  generalization remain unverified
+- Inference latency excludes external
+  network overhead
 
 ## Career Interests
 
-- Machine Learning Engineer
-- Recommendation System Engineer
+- Applied Machine Learning Engineer
+- Recommendation Systems Engineer
 - Ads ML Engineer
-- Applied AI Engineer
+- Search and Ranking Engineer
+- AI Research Engineer
 - Data Scientist
 
 ## Contact
