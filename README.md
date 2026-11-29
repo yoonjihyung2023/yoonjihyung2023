@@ -207,8 +207,6 @@ First Author · KCI-indexed Journal
 - Recommendation Systems Engineer
 - Ads ML Engineer
 - Search and Ranking Engineer
-- AI Research Engineer
-- Data Scientist
 
 ## Contact
 
